@@ -9,7 +9,7 @@ import RegisterPage from "../pages/RegisterPage";
 import ShopPage from "../pages/ShopPage";
 import WishlistPage from "../pages/WishlistPage";
 import ProfilePage from "../pages/ProfilePage";
-
+import CheckOutPage from "../pages/CheckOutPage";
 // Page components
 
 /**
@@ -42,6 +42,7 @@ const AppRoutes = () => {
       <Route path={ROUTES.ACCOUNT.ORDERS} element={<OrdersPage />} />
       <Route path={ROUTES.ACCOUNT.WITHLIST} element={<WishlistPage />} />
       <Route path={ROUTES.ACCOUNT.PROFILE} element={<ProfilePage />} />
+      <Route path={ROUTES.ACCOUNT.CHECKOUT} element={<CheckOutPage />} />
       {/* Fallback - must remain the final route */}
       <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
     </Routes>

@@ -22,6 +22,7 @@ export const ROUTES = Object.freeze({
     ORDERS: "/orders",
     WITHLIST: "/wishlist",
     PROFILE: "/profile",
+    CHECKOUT: "/checkout",
   },
   NOT_FOUND: "*",
 });
