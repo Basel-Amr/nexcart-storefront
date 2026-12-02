@@ -1,9 +1,12 @@
-import React from 'react'
+import PagePlaceholder from "./../../components/common/PagePlaceholder";
 
 const ContactPage = () => {
   return (
-    <div>ContactPage</div>
-  )
-}
+    <PagePlaceholder
+      title="Contact Us"
+      description="Have questions or feedback? Reach out to our team."
+    />
+  );
+};
 
-export default ContactPage
+export default ContactPage;

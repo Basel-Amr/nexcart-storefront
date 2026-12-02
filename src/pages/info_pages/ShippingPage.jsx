@@ -1,9 +1,12 @@
-import React from 'react'
+import PagePlaceholder from "./../../components/common/PagePlaceholder";
 
 const ShippingPage = () => {
   return (
-    <div>ShippingPage</div>
-  )
-}
+    <PagePlaceholder
+      title="Shipping Information"
+      description="Learn about our shipping options and delivery times."
+    />
+  );
+};
 
-export default ShippingPage
+export default ShippingPage;
