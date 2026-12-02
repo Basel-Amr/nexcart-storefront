@@ -1,5 +1,5 @@
 /* =========================================
-   NEXCART - PREMIUM THEME TOGGLE
+   NEXCART - 3D PREMIUM THEME TOGGLE
 ========================================= */
 
 .theme_toggle {
@@ -9,45 +9,42 @@
   isolation: isolate;
 
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: 10px;
 
+  width: 44px;
+  height: 44px;
   min-height: 44px;
-  padding: 6px 11px 6px 7px;
 
-  border: 1px solid var(--nc-toggle-border);
-  border-radius: var(--nc-radius-full);
+  padding: 0;
 
-  background: linear-gradient(
-    145deg,
-    var(--nc-toggle-bg),
-    var(--nc-bg-secondary)
-  );
+  border: 1px solid var(--nc-border);
+  border-radius: 12px;
 
-  color: var(--nc-text-primary);
+  background: var(--nc-bg-secondary);
+  color: var(--nc-text-secondary);
 
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-
   cursor: pointer;
+
   overflow: hidden;
 
   box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    0 3px 0 var(--nc-border),
+    0 5px 12px rgba(0, 0, 0, 0.12);
 
   transition:
-    background var(--nc-transition-smooth),
-    border-color var(--nc-transition-smooth),
-    color var(--nc-transition-smooth),
-    box-shadow var(--nc-transition-smooth),
-    transform var(--nc-transition-smooth);
+    transform 300ms ease,
+    background 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease,
+    box-shadow 300ms ease;
 }
 
-/* Subtle ambient glow */
+/* =========================================
+   AMBIENT GLOW
+========================================= */
 
 .theme_toggle::before {
   content: "";
@@ -57,10 +54,11 @@
 
   z-index: -1;
 
-  background: radial-gradient(circle, var(--nc-toggle-glow), transparent 65%);
+  background: radial-gradient(circle, var(--nc-primary-soft), transparent 68%);
 
   opacity: 0;
-  transform: scale(0.65);
+
+  transform: scale(0.5);
 
   transition:
     opacity 350ms ease,
@@ -69,7 +67,9 @@
   pointer-events: none;
 }
 
-/* Top reflective highlight */
+/* =========================================
+   REFLECTIVE LIGHT
+========================================= */
 
 .theme_toggle::after {
   content: "";
@@ -82,7 +82,7 @@
   background: linear-gradient(
     120deg,
     transparent 25%,
-    rgba(255, 255, 255, 0.07) 50%,
+    rgba(255, 255, 255, 0.09) 50%,
     transparent 75%
   );
 
@@ -101,14 +101,18 @@
 ========================================= */
 
 .theme_toggle:hover {
+  transform: translateY(-4px);
+
   border-color: var(--nc-primary);
 
-  box-shadow:
-    0 0 0 3px var(--nc-primary-soft),
-    0 6px 20px var(--nc-toggle-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  background: var(--nc-bg-hover);
 
-  transform: translateY(-2px);
+  color: var(--nc-primary);
+
+  box-shadow:
+    0 5px 0 var(--nc-primary),
+    0 10px 20px rgba(0, 0, 0, 0.18),
+    0 0 18px var(--nc-primary-soft);
 }
 
 .theme_toggle:hover::before {
@@ -122,13 +126,15 @@
 }
 
 /* =========================================
-   ACTIVE
+   ACTIVE / PRESSED
 ========================================= */
 
 .theme_toggle:active {
-  transform: translateY(0) scale(0.96);
+  transform: translateY(2px);
 
-  box-shadow: 0 2px 8px var(--nc-toggle-glow);
+  box-shadow:
+    0 1px 0 var(--nc-primary),
+    0 2px 5px rgba(0, 0, 0, 0.12);
 }
 
 /* =========================================
@@ -141,7 +147,7 @@
 }
 
 /* =========================================
-   ANIMATED ICON CONTAINER
+   ICON CONTAINER
 ========================================= */
 
 .theme_toggle_icon {
@@ -151,39 +157,42 @@
   align-items: center;
   justify-content: center;
 
-  flex-shrink: 0;
-
   width: 30px;
   height: 30px;
+
+  flex-shrink: 0;
 
   border: 1px solid var(--nc-primary-soft);
   border-radius: 50%;
 
   background: linear-gradient(
     145deg,
-    var(--nc-toggle-icon-bg),
+    var(--nc-toggle-icon-bg, var(--nc-bg-hover)),
     var(--nc-primary-soft)
   );
 
   color: var(--nc-primary);
 
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.06),
+    inset 0 1px 2px rgba(255, 255, 255, 0.08),
     0 2px 8px var(--nc-primary-soft);
 
   transition:
-    background var(--nc-transition-smooth),
-    border-color var(--nc-transition-smooth),
-    box-shadow var(--nc-transition-smooth);
+    background 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
 }
 
-/* Both icons occupy the same position */
+/* =========================================
+   SUN / MOON ANIMATION
+========================================= */
 
 .theme_toggle_icon svg {
   position: absolute;
 
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
 
   transition:
     opacity 350ms ease,
@@ -204,31 +213,34 @@
   transform: rotate(100deg) scale(0.35);
 }
 
-/* Dark theme displays the Sun */
+/* Dark mode: show Sun */
 
 .theme_toggle.is-dark .theme_icon_sun {
   opacity: 1;
   transform: rotate(0deg) scale(1);
 }
 
-/* Light theme displays the Moon */
+/* Light mode: show Moon */
 
 .theme_toggle.is-light .theme_icon_moon {
   opacity: 1;
   transform: rotate(0deg) scale(1);
 }
 
-/* Icon hover animation */
+/* Icon hover effect */
 
 .theme_toggle:hover .theme_toggle_icon {
+  transform: scale(1.06);
+
   border-color: var(--nc-primary);
+
   box-shadow:
-    0 0 14px var(--nc-toggle-glow),
-    inset 0 1px 2px rgba(255, 255, 255, 0.08);
+    0 0 14px var(--nc-primary-soft),
+    inset 0 1px 2px rgba(255, 255, 255, 0.1);
 }
 
 /* =========================================
-   LABEL
+   OPTIONAL LABEL
 ========================================= */
 
 .theme_toggle_label {
@@ -237,15 +249,14 @@
 
   color: var(--nc-text-primary);
 
-  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 650;
 
-  transition:
-    color var(--nc-transition),
-    opacity var(--nc-transition);
+  white-space: nowrap;
 }
 
 /* =========================================
-   THEME INDICATOR
+   OPTIONAL THEME INDICATOR
 ========================================= */
 
 .theme_toggle_indicator {
@@ -261,7 +272,7 @@
   padding: 3px 8px;
 
   border: 1px solid var(--nc-primary-soft);
-  border-radius: var(--nc-radius-full);
+  border-radius: 999px;
 
   background: var(--nc-toggle-indicator-bg);
 
@@ -269,18 +280,10 @@
 
   font-size: 10px;
   font-weight: 750;
-  letter-spacing: 0.04em;
+
   text-transform: uppercase;
-
   white-space: nowrap;
-
-  transition:
-    background var(--nc-transition-smooth),
-    border-color var(--nc-transition-smooth),
-    color var(--nc-transition-smooth);
 }
-
-/* Small indicator dot */
 
 .theme_toggle_indicator_dot {
   width: 6px;
@@ -298,10 +301,10 @@
 ========================================= */
 
 .theme_toggle--sm {
+  width: 36px;
+  height: 36px;
   min-height: 36px;
-  gap: 7px;
-  padding: 4px 9px 4px 5px;
-  font-size: 11px;
+  border-radius: 10px;
 }
 
 .theme_toggle--sm .theme_toggle_icon {
@@ -315,10 +318,10 @@
 }
 
 .theme_toggle--lg {
+  width: 50px;
+  height: 50px;
   min-height: 50px;
-  gap: 12px;
-  padding: 8px 14px 8px 9px;
-  font-size: 13px;
+  border-radius: 14px;
 }
 
 .theme_toggle--lg .theme_toggle_icon {
@@ -332,14 +335,21 @@
 }
 
 /* =========================================
-   DISABLED STATE
+   DISABLED
 ========================================= */
 
 .theme_toggle:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+
   transform: none;
+
   box-shadow: none;
+}
+
+.theme_toggle:disabled::before,
+.theme_toggle:disabled::after {
+  display: none;
 }
 
 /* =========================================
@@ -351,15 +361,13 @@
   .theme_toggle::before,
   .theme_toggle::after,
   .theme_toggle_icon,
-  .theme_toggle_icon svg,
-  .theme_toggle_label,
-  .theme_toggle_indicator {
-    animation: none !important;
+  .theme_toggle_icon svg {
     transition: none !important;
   }
 
   .theme_toggle:hover,
-  .theme_toggle:active {
+  .theme_toggle:active,
+  .theme_toggle:hover .theme_toggle_icon {
     transform: none;
   }
 }
