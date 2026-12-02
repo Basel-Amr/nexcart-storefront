@@ -1,9 +1,12 @@
-import React from 'react'
+import PagePlaceholder from "./../../components/common/PagePlaceholder";
 
 const FaqPage = () => {
   return (
-    <div>FaqPage</div>
-  )
-}
+    <PagePlaceholder
+      title="Frequently Asked Questions"
+      description="Find answers to common questions about our products and services."
+    />
+  );
+};
 
-export default FaqPage
+export default FaqPage;

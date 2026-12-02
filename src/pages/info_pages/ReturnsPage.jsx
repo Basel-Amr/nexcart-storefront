@@ -1,9 +1,12 @@
-import React from 'react'
+import PagePlaceholder from "./../../components/common/PagePlaceholder";
 
-const ReturnsPage = () => {
+const ReturnPage = () => {
   return (
-    <div>ReturnsPage</div>
-  )
-}
+    <PagePlaceholder
+      title="Return Policy"
+      description="Learn about our return policy and how to initiate a return."
+    />
+  );
+};
 
-export default ReturnsPage
+export default ReturnPage;
