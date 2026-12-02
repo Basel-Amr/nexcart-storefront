@@ -32,33 +32,22 @@ import ShippingPage from "../pages/info_pages/ShippingPage";
 // Fallback Page
 import NotFoundPage from "../pages/NotFoundPage";
 
-/**
- * NexCart Application Router
- *
- * Responsibilities:
- * - Register application routes.
- * - Apply shared layouts.
- * - Enforce public and protected access.
- * - Centralize route definitions.
- */
-
 const AppRoutes = () => {
   return (
     <Routes>
-      {/* Public Storefront Routes */}
+      {/* Storefront Layout */}
       <Route element={<MainLayout />}>
-        <Route element={<PublicRoute />}>
-          <Route path={ROUTES.HOME} element={<HomePage />} />
-          <Route path={ROUTES.SHOP} element={<ShopPage />} />
+        {/* Public Pages - Everyone Can Access */}
+        <Route path={ROUTES.HOME} element={<HomePage />} />
+        <Route path={ROUTES.SHOP} element={<ShopPage />} />
 
-          {/* Information Pages */}
-          <Route path={ROUTES.INFO.CONTACT} element={<ContactPage />} />
-          <Route path={ROUTES.INFO.FAQ} element={<FaqPage />} />
-          <Route path={ROUTES.INFO.RETURNS} element={<ReturnsPage />} />
-          <Route path={ROUTES.INFO.SHIPPING} element={<ShippingPage />} />
-        </Route>
+        {/* Information Pages - Everyone Can Access */}
+        <Route path={ROUTES.INFO.CONTACT} element={<ContactPage />} />
+        <Route path={ROUTES.INFO.FAQ} element={<FaqPage />} />
+        <Route path={ROUTES.INFO.RETURNS} element={<ReturnsPage />} />
+        <Route path={ROUTES.INFO.SHIPPING} element={<ShippingPage />} />
 
-        {/* Protected Customer Routes */}
+        {/* Protected Customer Pages */}
         <Route element={<ProtectedRoute />}>
           <Route path={ROUTES.ACCOUNT.CART} element={<CartPage />} />
           <Route path={ROUTES.ACCOUNT.WISHLIST} element={<WishlistPage />} />
@@ -68,7 +57,7 @@ const AppRoutes = () => {
         </Route>
       </Route>
 
-      {/* Guest-Only Authentication Routes */}
+      {/* Guest-Only Authentication Pages */}
       <Route element={<PublicRoute />}>
         <Route path={ROUTES.AUTH.LOGIN} element={<LoginPage />} />
         <Route path={ROUTES.AUTH.REGISTER} element={<RegisterPage />} />
@@ -82,7 +71,7 @@ const AppRoutes = () => {
         />
       </Route>
 
-      {/* Public Fallback */}
+      {/* Fallback */}
       <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
     </Routes>
   );
