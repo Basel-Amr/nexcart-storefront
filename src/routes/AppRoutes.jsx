@@ -5,21 +5,31 @@ import { ROUTES } from "./routePaths";
 import MainLayout from "../layouts/MainLayout";
 
 // Pages
-import HomePage from "../pages/HomePage";
-import LoginPage from "../pages/LoginPage";
-import ForgotPasswordPage from "../pages/ForgotPasswordPage";
+// 1. Auhentication Pages
+import LoginPage from "../pages/auth_pages/LoginPage";
+import RegisterPage from "../pages/auth_pages/RegisterPage";
+import ForgotPasswordPage from "../pages/auth_pages/ForgotPasswordPage";
+import ResetPasswordPage from "../pages/auth_pages/ResetPasswordPage";
+
+// 2. Storefront Pages
+import HomePage from "../pages/storefront_pages/HomePage";
+import ShopPage from "../pages/storefront_pages/ShopPage";
+
+// 3. Account Pages
+import CartPage from "../pages/account_pages/CartPage";
+import WishlistPage from "../pages/account_pages/WishlistPage";
+import OrdersPage from "../pages/account_pages/OrdersPage";
+import ProfilePage from "../pages/account_pages/ProfilePage";
+import CheckOutPage from "../pages/account_pages/CheckOutPage";
+
+// 4. Information Pages
+import ContactPage from "../pages/info_pages/ContactPage";
+import FaqPage from "../pages/info_pages/FaqPage";
+import ReturnsPage from "../pages/info_pages/ReturnsPage";
+import ShippingPage from "../pages/info_pages/ShippingPage";
+
+// 5. Fallback Page
 import NotFoundPage from "../pages/NotFoundPage";
-import OrdersPage from "../pages/OrderPage";
-import RegisterPage from "../pages/RegisterPage";
-import ShopPage from "../pages/ShopPage";
-import WishlistPage from "../pages/WishlistPage";
-import ProfilePage from "../pages/ProfilePage";
-import CheckOutPage from "../pages/CheckOutPage";
-import CartPage from "../pages/CartPage";
-import FaqPage from "../pages/FaqPage";
-import ContactPage from "../pages/ContactPage";
-import ReturnsPage from "../pages/ReturnsPage";
-import ShippingPage from "../pages/ShippingPage";
 
 /**
  * NexCart Application Router

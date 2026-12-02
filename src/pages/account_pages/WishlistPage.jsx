@@ -1,5 +1,4 @@
-
-import PagePlaceholder from "../components/common/PagePlaceholder";
+import PagePlaceholder from "./../../components/common/PagePlaceholder";
 
 const WishlistPage = () => {
   return (

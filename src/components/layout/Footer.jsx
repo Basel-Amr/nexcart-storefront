@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import Logo from "../common/Logo";
 import "./Footer.css";
+import { ROUTES } from "../../routes/routePaths";
 
 const Footer = ({ onNewsletterSubmit, socialLinks = {} }) => {
   const [email, setEmail] = useState("");
@@ -14,19 +15,19 @@ const Footer = ({ onNewsletterSubmit, socialLinks = {} }) => {
     {
       title: "Explore",
       links: [
-        { label: "Home", path: "/" },
-        { label: "Shop", path: "/shop" },
-        { label: "Wishlist", path: "/wishlist" },
-        { label: "My Orders", path: "/orders" },
+        { label: "Home", path: ROUTES.HOME },
+        { label: "Shop", path: ROUTES.SHOP },
+        { label: "Wishlist", path: ROUTES.ACCOUNT.WISHLIST },
+        { label: "My Orders", path: ROUTES.ACCOUNT.ORDERS },
       ],
     },
     {
       title: "Customer Care",
       links: [
-        { label: "Contact Us", path: "/contact" },
-        { label: "FAQs", path: "/faq" },
-        { label: "Shipping Information", path: "/shipping" },
-        { label: "Returns & Refunds", path: "/returns" },
+        { label: "Contact Us", path: ROUTES.INFO.CONTACT },
+        { label: "FAQs", path: ROUTES.INFO.FAQ },
+        { label: "Shipping Information", path: ROUTES.INFO.SHIPPING },
+        { label: "Returns & Refunds", path: ROUTES.INFO.RETURNS },
       ],
     },
   ];
