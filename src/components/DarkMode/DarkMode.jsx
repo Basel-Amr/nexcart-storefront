@@ -26,20 +26,17 @@ const DarkMode = ({
       aria-pressed={isDark}
       title={`Switch to ${isDark ? "light" : "dark"} mode`}
     >
-      {/* Animated icon container */}
       <span className="theme_toggle_icon" aria-hidden="true">
-        <Sun className="theme_icon_sun" strokeWidth={2} />
-        <Moon className="theme_icon_moon" strokeWidth={2} />
+        <Sun className="theme_icon_sun" strokeWidth={1.9} />
+        <Moon className="theme_icon_moon" strokeWidth={1.9} />
       </span>
 
-      {/* Optional action label */}
       {showLabel && (
         <span className="theme_toggle_label">
           {isDark ? "Light Mode" : "Dark Mode"}
         </span>
       )}
 
-      {/* Current theme indicator */}
       {showIndicator && (
         <span className="theme_toggle_indicator">
           <span className="theme_toggle_indicator_dot" />

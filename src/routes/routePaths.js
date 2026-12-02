@@ -12,17 +12,29 @@
 
 export const ROUTES = Object.freeze({
   HOME: "/",
+
   AUTH: {
     LOGIN: "/login",
     REGISTER: "/register",
     FORGOT_PASSWORD: "/forgot-password",
   },
+
   SHOP: "/shop",
+
   ACCOUNT: {
     ORDERS: "/orders",
-    WITHLIST: "/wishlist",
+    WISHLIST: "/wishlist",
     PROFILE: "/profile",
     CHECKOUT: "/checkout",
+    CART: "/cart",
   },
+
+  INFO: {
+    CONTACT: "/contact",
+    FAQ: "/faq",
+    RETURNS: "/returns",
+    SHIPPING: "/shipping",
+  },
+
   NOT_FOUND: "*",
 });
