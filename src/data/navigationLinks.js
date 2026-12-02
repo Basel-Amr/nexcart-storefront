@@ -1,24 +1,31 @@
-const navigationLinks = [
+export const navigationLinks = [
   {
-    label: "Home",
+    id: "dashboard",
+    label: "Dashboard",
     path: "/",
     icon: "fa-house",
     end: true,
   },
   {
+    id: "shop",
     label: "Shop",
     path: "/shop",
     icon: "fa-store",
+    end: false,
   },
   {
-    label: "My Orders",
-    path: "/orders",
-    icon: "fa-box-open",
-  },
-  {
+    id: "wishlist",
     label: "Wishlist",
     path: "/wishlist",
     icon: "fa-heart",
+    end: false,
+  },
+  {
+    id: "orders",
+    label: "Orders",
+    path: "/orders",
+    icon: "fa-box",
+    end: false,
   },
 ];
 
