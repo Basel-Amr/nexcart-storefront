@@ -1,0 +1,121 @@
+/* =========================================
+   NEXCART — PREMIUM TOAST NOTIFICATIONS
+========================================= */
+
+.Toastify__toast-container {
+  width: min(390px, calc(100vw - 32px));
+  padding: 12px;
+  z-index: 9999;
+}
+
+.nc-toast {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 76px;
+  margin-bottom: 12px;
+  padding: 16px 18px;
+
+  background: rgba(17, 27, 46, 0.96);
+  border: 1px solid rgba(41, 56, 79, 0.9);
+  border-radius: 14px;
+
+  color: #f4f7fb;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.nc-toast-body {
+  padding: 0;
+  margin: 0;
+
+  color: #f4f7fb;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.1px;
+}
+
+/* Success */
+.Toastify__toast--success {
+  border-left: 3px solid #00b8db;
+}
+
+/* Error */
+.Toastify__toast--error {
+  border-left: 3px solid #ef5350;
+}
+
+/* Warning */
+.Toastify__toast--warning {
+  border-left: 3px solid #f5b942;
+}
+
+/* Information */
+.Toastify__toast--info {
+  border-left: 3px solid #60a5fa;
+}
+
+/* Close button */
+.nc-toast .Toastify__close-button {
+  color: #a7b4c8;
+  opacity: 0.75;
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.nc-toast .Toastify__close-button:hover {
+  color: #f4f7fb;
+  opacity: 1;
+}
+
+/* Progress bar */
+.nc-toast-progress {
+  height: 3px;
+  background: linear-gradient(90deg, #008eaa, #00b8db, #33cbe6);
+  opacity: 1;
+}
+
+.Toastify__progress-bar--error {
+  background: linear-gradient(90deg, #dc2626, #f87171);
+}
+
+.Toastify__progress-bar--warning {
+  background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.Toastify__progress-bar--info {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+}
+
+/* Remove default icon spacing issues */
+.nc-toast .Toastify__toast-icon {
+  width: 21px;
+  margin-right: 12px;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .Toastify__toast-container {
+    width: calc(100vw - 16px);
+    padding: 8px;
+    left: 8px;
+    right: 8px;
+  }
+
+  .nc-toast {
+    min-height: 68px;
+    padding: 13px 14px;
+    border-radius: 12px;
+  }
+
+  .nc-toast-body {
+    font-size: 12px;
+  }
+}

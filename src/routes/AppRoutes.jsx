@@ -15,6 +15,7 @@ import ResetPasswordPage from "../pages/auth_pages/ResetPasswordPage";
 // Storefront Pages
 import HomePage from "../pages/storefront_pages/HomePage";
 import ShopPage from "../pages/storefront_pages/ShopPage";
+import ProductDetailsPage from "../pages/storefront_pages/ProductDetailsPage";
 
 // Account Pages
 import CartPage from "../pages/account_pages/CartPage";
@@ -40,6 +41,7 @@ const AppRoutes = () => {
         {/* Public Pages - Everyone Can Access */}
         <Route path={ROUTES.HOME} element={<HomePage />} />
         <Route path={ROUTES.SHOP} element={<ShopPage />} />
+        <Route path={ROUTES.PRODUCT_DETAILS} element={<ProductDetailsPage />} />
 
         {/* Information Pages - Everyone Can Access */}
         <Route path={ROUTES.INFO.CONTACT} element={<ContactPage />} />

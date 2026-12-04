@@ -21,6 +21,7 @@ export const ROUTES = Object.freeze({
   },
 
   SHOP: "/shop",
+  PRODUCT_DETAILS: "/product/:productId",
 
   ACCOUNT: {
     ORDERS: "/orders",
