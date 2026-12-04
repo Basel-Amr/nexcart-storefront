@@ -1,7 +1,7 @@
 export const navigationLinks = [
   {
-    id: "dashboard",
-    label: "Dashboard",
+    id: "home",
+    label: "Home",
     path: "/",
     icon: "fa-house",
     end: true,

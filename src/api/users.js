@@ -25,6 +25,10 @@ export const updateUserProfile = async (userId, profileData) => {
     throw new Error("User ID is required to update the profile.");
   }
 
+  if (!profileData || typeof profileData !== "object" || Array.isArray(profileData)) {
+    throw new TypeError("Profile data must be an object.");
+  }
+
   const allowedFields = ["username", "phone", "avatar"];
 
   const payload = Object.fromEntries(

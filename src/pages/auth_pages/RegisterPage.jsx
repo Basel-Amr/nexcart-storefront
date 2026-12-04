@@ -2,7 +2,10 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import { api } from "../../api/axios";  
+import {
+  sendRegistrationOtp,
+  verifyRegistrationOtp,
+} from "../../api/auth";
 import { ROUTES } from "../../routes/routePaths";
 
 import AuthLayout from "../../components/auth/AuthLayout";
@@ -68,10 +71,10 @@ const RegisterPage = () => {
         }),
       };
 
-      const response = await api.post("/auth/register/send-otp", payload);
+      const response = await sendRegistrationOtp(payload);
 
       toast.success(
-        response.data?.message || "Verification code sent successfully!",
+        response?.message || "Verification code sent successfully!",
       );
 
       setStep("verify");
@@ -99,13 +102,13 @@ const RegisterPage = () => {
     try {
       setIsSubmitting(true);
 
-      const response = await api.post("/auth/register/verify-otp", {
+      const response = await verifyRegistrationOtp({
         email: formData.email.trim(),
         otp,
       });
 
       toast.success(
-        response.data?.message || "Your account has been created successfully!",
+        response?.message || "Your account has been created successfully!",
       );
 
       navigate(ROUTES.AUTH.LOGIN, { replace: true });

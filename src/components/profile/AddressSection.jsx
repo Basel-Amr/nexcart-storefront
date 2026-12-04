@@ -164,9 +164,9 @@ const AddressSection = ({ addresses = [], userId }) => {
     return (
       <section
         id="delivery-addresses"
-        className="rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-5 sm:p-6"
+        className="rounded-2xl border border-(--nc-border) bg-(--nc-bg-card) p-5 sm:p-6"
       >
-        <p className="text-sm text-[var(--nc-text-secondary)]">
+        <p className="text-sm text-(--nc-text-secondary)">
           Sign in to manage your delivery addresses.
         </p>
       </section>
@@ -176,21 +176,21 @@ const AddressSection = ({ addresses = [], userId }) => {
   return (
     <section
       id="delivery-addresses"
-      className="scroll-mt-24 rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-5 sm:p-6"
+      className="scroll-mt-24 rounded-2xl border border-(--nc-border) bg-(--nc-bg-card) p-5 sm:p-6"
     >
       {/* Section heading */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--nc-primary-soft)] text-[var(--nc-primary)]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-(--nc-primary-soft) text-(--nc-primary)">
             <MapPin size={19} />
           </span>
 
           <div>
-            <h2 className="font-extrabold text-[var(--nc-text-primary)]">
+            <h2 className="font-extrabold text-(--nc-text-primary)">
               Delivery addresses
             </h2>
 
-            <p className="mt-0.5 text-xs text-[var(--nc-text-muted)]">
+            <p className="mt-0.5 text-xs text-(--nc-text-muted)">
               Choose where your orders should arrive
             </p>
           </div>
@@ -200,7 +200,7 @@ const AddressSection = ({ addresses = [], userId }) => {
           type="button"
           onClick={openNew}
           disabled={isLoading}
-          className="inline-flex items-center gap-2 rounded-lg bg-[var(--nc-primary-soft)] px-3 py-2 text-xs font-extrabold text-[var(--nc-primary)] transition hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg bg-(--nc-primary-soft) px-3 py-2 text-xs font-extrabold text-(--nc-primary) transition hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Plus size={15} />
           Add address
@@ -222,7 +222,7 @@ const AddressSection = ({ addresses = [], userId }) => {
             </span>
           </div>
 
-          <p className="mt-1 text-[11px] leading-5 text-[var(--nc-text-secondary)]">
+          <p className="mt-1 text-[11px] leading-5 text-(--nc-text-secondary)">
             Your addresses are stored in this browser and linked to your
             customer ID. Changes are not synchronized with the server or other
             devices yet.
@@ -232,22 +232,22 @@ const AddressSection = ({ addresses = [], userId }) => {
 
       {/* Address list */}
       {isLoading ? (
-        <div className="flex items-center justify-center gap-2 rounded-xl border border-[var(--nc-border)] py-10 text-sm text-[var(--nc-text-secondary)]">
+        <div className="flex items-center justify-center gap-2 rounded-xl border border-(--nc-border) py-10 text-sm text-(--nc-text-secondary)">
           <LoaderCircle size={18} className="animate-spin" />
           Loading your addresses...
         </div>
       ) : userAddresses.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[var(--nc-border)] px-4 py-9 text-center">
+        <div className="rounded-xl border border-dashed border-(--nc-border) px-4 py-9 text-center">
           <MapPin
             size={27}
-            className="mx-auto mb-2 text-[var(--nc-text-muted)]"
+            className="mx-auto mb-2 text-(--nc-text-muted)"
           />
 
-          <p className="text-sm font-bold text-[var(--nc-text-primary)]">
+          <p className="text-sm font-bold text-(--nc-text-primary)">
             No saved addresses yet
           </p>
 
-          <p className="mt-1 text-xs text-[var(--nc-text-muted)]">
+          <p className="mt-1 text-xs text-(--nc-text-muted)">
             Add your first delivery address for a quicker checkout.
           </p>
         </div>
@@ -268,9 +268,9 @@ const AddressSection = ({ addresses = [], userId }) => {
 
       {/* Add/Edit form */}
       {editingId !== null && (
-        <div className="mt-5 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-primary)] p-4 sm:p-5">
+        <div className="mt-5 rounded-xl border border-(--nc-border) bg-(--nc-bg-primary) p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-[var(--nc-text-primary)]">
+            <h3 className="text-sm font-extrabold text-(--nc-text-primary)">
               {editingId === "new"
                 ? "Add a delivery address"
                 : "Update delivery address"}
@@ -280,7 +280,7 @@ const AddressSection = ({ addresses = [], userId }) => {
               type="button"
               onClick={closeForm}
               aria-label="Close address form"
-              className="text-[var(--nc-text-muted)] transition hover:text-rose-400"
+              className="text-(--nc-text-muted) transition hover:text-rose-400"
             >
               <X size={18} />
             </button>

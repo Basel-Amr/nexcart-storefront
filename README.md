@@ -1,5 +1,9 @@
 # React + Vite
 
+## API integration
+
+The customer-facing API layer is documented in [`src/api/README.md`](src/api/README.md). The service layer currently covers authentication and customer profile updates. Product, review, cart, order, and wishlist services require the project's authoritative Swagger/OpenAPI contract before their endpoints can be added safely.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

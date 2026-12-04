@@ -1,5 +1,11 @@
 import { api } from "./axios";
 
+const requireObject = (value, name) => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new TypeError(`${name} must be an object.`);
+  }
+};
+
 /**
  * AUTHENTICATION SERVICE
  *
@@ -17,6 +23,8 @@ import { api } from "./axios";
  * @param {string} credentials.password
  */
 export const login = async (credentials) => {
+  requireObject(credentials, "Login credentials");
+
   const response = await api.post("/auth/login", credentials);
 
   return response.data;
@@ -56,6 +64,8 @@ export const getCurrentUser = async () => {
  * @param {string} [registrationData.phone]
  */
 export const sendRegistrationOtp = async (registrationData) => {
+  requireObject(registrationData, "Registration data");
+
   const response = await api.post("/auth/register/send-otp", registrationData);
 
   return response.data;
@@ -71,6 +81,8 @@ export const sendRegistrationOtp = async (registrationData) => {
  * @param {string} verificationData.otp
  */
 export const verifyRegistrationOtp = async (verificationData) => {
+  requireObject(verificationData, "Registration verification data");
+
   const response = await api.post(
     "/auth/register/verify-otp",
     verificationData,
@@ -88,6 +100,8 @@ export const verifyRegistrationOtp = async (verificationData) => {
  * @param {string} data.email
  */
 export const sendPasswordResetOtp = async (data) => {
+  requireObject(data, "Password reset data");
+
   const response = await api.post("/auth/forgot-password/send-otp", data);
 
   return response.data;
@@ -104,6 +118,8 @@ export const sendPasswordResetOtp = async (data) => {
  * @param {string} resetData.newPassword
  */
 export const resetPassword = async (resetData) => {
+  requireObject(resetData, "Password reset verification data");
+
   const response = await api.post(
     "/auth/forgot-password/verify-otp",
     resetData,

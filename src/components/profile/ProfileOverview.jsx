@@ -2,13 +2,13 @@ import { MapPin, ShieldCheck, UserRound } from "lucide-react";
 import ProfileHeader from "./ProfileHeader";
 
 const Stat = ({ icon: Icon, label, value }) => (
-  <div className="flex items-center gap-3 rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-4">
-    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--nc-primary-soft)] text-[var(--nc-primary)]">
+  <div className="flex items-center gap-3 rounded-xl border border-(--nc-border) bg-(--nc-bg-card) p-4">
+    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-(--nc-primary-soft) text-(--nc-primary)">
       <Icon size={19} />
     </div>
     <div>
-      <p className="text-xs text-[var(--nc-text-muted)]">{label}</p>
-      <p className="text-lg font-bold text-[var(--nc-text-primary)]">{value}</p>
+      <p className="text-xs text-(--nc-text-muted)">{label}</p>
+      <p className="text-lg font-bold text-(--nc-text-primary)">{value}</p>
     </div>
   </div>
 );
