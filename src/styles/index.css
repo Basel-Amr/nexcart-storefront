@@ -3,6 +3,8 @@
 @import "./utilities.css";
 @import "./auth.css";
 @import "./profile-toasts.css";
+@import "./profile-toasts.css";
+@import "./product-transitions.css";
 
 * {
   box-sizing: border-box;
@@ -52,4 +54,74 @@ img {
 ::selection {
   background: var(--nc-primary-soft);
   color: var(--nc-primary);
+}
+
+/* Image Animation in Shop */
+@keyframes nc-image-enter-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0.35;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes nc-image-enter-left {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.35;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes nc-image-exit-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes nc-image-exit-right {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group\/image * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes nc-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.45);
+  }
+
+  65% {
+    transform: scale(0.85);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }

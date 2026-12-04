@@ -10,14 +10,18 @@ function App() {
 
       <ToastContainer
         position="top-right"
-        autoClose={3500}
+        autoClose={3200}
         newestOnTop
         closeOnClick
         pauseOnFocusLoss
         pauseOnHover
         draggable
-        theme="colored"
-        limit={4}
+        theme="dark"
+        limit={3}
+        toastClassName="nc-toast"
+        bodyClassName="nc-toast-body"
+        progressClassName="nc-toast-progress"
+        closeButton
       />
     </>
   );

@@ -2,7 +2,7 @@
 
 ## API integration
 
-The customer-facing API layer is documented in [`src/api/README.md`](src/api/README.md). The service layer currently covers authentication and customer profile updates. Product, review, cart, order, and wishlist services require the project's authoritative Swagger/OpenAPI contract before their endpoints can be added safely.
+The customer-facing API layer is documented in [`src/api/README.md`](src/api/README.md), including the Swagger-backed product, review, cart, order, wishlist, authentication, and profile services.
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
