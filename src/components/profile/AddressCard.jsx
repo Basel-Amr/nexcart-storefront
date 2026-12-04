@@ -5,19 +5,19 @@ const AddressCard = ({ address, index, onEdit, onDelete, onSetDefault }) => {
     <article
       className={`rounded-xl border p-4 transition ${
         address.defaultAddress
-          ? "border-[var(--nc-primary)] bg-[var(--nc-primary-soft)]/40"
-          : "border-[var(--nc-border)] bg-[var(--nc-bg-primary)]"
+          ? "border-(--nc-primary) bg-(--nc-primary-soft)/40"
+          : "border-(--nc-border) bg-(--nc-bg-primary)"
       }`}
     >
       {/* Card heading */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="flex items-center gap-2 text-sm font-extrabold text-[var(--nc-text-primary)]">
-          <MapPin size={16} className="text-[var(--nc-primary)]" />
+        <span className="flex items-center gap-2 text-sm font-extrabold text-(--nc-text-primary)">
+          <MapPin size={16} className="text-(--nc-primary)" />
           Delivery address {index + 1}
         </span>
 
         {address.defaultAddress && (
-          <span className="rounded-full bg-[var(--nc-primary)] px-2.5 py-1 text-[9px] font-black tracking-wider text-[#071521]">
+          <span className="rounded-full bg-(--nc-primary) px-2.5 py-1 text-[9px] font-black tracking-wider text-[#071521]">
             DEFAULT
           </span>
         )}
@@ -25,11 +25,11 @@ const AddressCard = ({ address, index, onEdit, onDelete, onSetDefault }) => {
 
       {/* Address information */}
       <div className="min-h-16">
-        <p className="text-sm font-bold text-[var(--nc-text-primary)]">
+        <p className="text-sm font-bold text-(--nc-text-primary)">
           {address.street}
         </p>
 
-        <p className="mt-1 text-xs leading-5 text-[var(--nc-text-secondary)]">
+        <p className="mt-1 text-xs leading-5 text-(--nc-text-secondary)">
           {address.building ? `Building ${address.building}, ` : ""}
           {address.city}, {address.country}
           {address.postalCode ? ` · ${address.postalCode}` : ""}
@@ -46,11 +46,11 @@ const AddressCard = ({ address, index, onEdit, onDelete, onSetDefault }) => {
       </div>
 
       {/* Actions */}
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-[var(--nc-border)] pt-3">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-(--nc-border)] pt-3">
         <button
           type="button"
           onClick={onEdit}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--nc-text-secondary)] transition hover:text-[var(--nc-primary)]"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-(--nc-text-secondary) transition hover:text-(--nc-primary)"
         >
           <Pencil size={13} />
           Edit
@@ -69,7 +69,7 @@ const AddressCard = ({ address, index, onEdit, onDelete, onSetDefault }) => {
           <button
             type="button"
             onClick={onSetDefault}
-            className="ml-auto inline-flex items-center gap-1.5 text-xs font-bold text-[var(--nc-primary)] transition hover:brightness-125"
+            className="ml-auto inline-flex items-center gap-1.5 text-xs font-bold text-(--nc-primary) transition hover:brightness-125"
           >
             <Star size={13} />
             Make default

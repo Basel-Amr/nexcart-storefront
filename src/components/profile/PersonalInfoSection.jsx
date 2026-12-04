@@ -28,18 +28,18 @@ const PersonalInfoSection = ({ profile, onSave }) => {
   return (
     <section
       id="personal-information"
-      className="scroll-mt-24 rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-5 sm:p-6"
+      className="scroll-mt-24 rounded-2xl border border-(--nc-border) bg-(--nc-bg-card) p-5 sm:p-6"
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--nc-primary-soft)] text-[var(--nc-primary)]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-(--nc-primary-soft) text-(--nc-primary)">
             <UserRound size={19} />
           </span>
           <div>
-            <h2 className="font-extrabold text-[var(--nc-text-primary)]">
+            <h2 className="font-extrabold text-(--nc-text-primary)">
               Personal information
             </h2>
-            <p className="mt-0.5 text-xs text-[var(--nc-text-muted)]">
+            <p className="mt-0.5 text-xs text-(--nc-text-muted)">
               Your details and how we can reach you
             </p>
           </div>
@@ -48,7 +48,7 @@ const PersonalInfoSection = ({ profile, onSave }) => {
           <button
             type="button"
             onClick={() => setIsEditing(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--nc-border)] px-3 py-2 text-xs font-bold text-[var(--nc-text-secondary)] transition hover:border-[var(--nc-primary)] hover:text-[var(--nc-primary)]"
+            className="inline-flex items-center gap-2 rounded-lg border border-(--nc-border) px-3 py-2 text-xs font-bold text-(--nc-text-secondary) transition hover:border-(--nc-primary) hover:text-(--nc-primary)"
           >
             <Pencil size={14} /> Edit details
           </button>
@@ -90,7 +90,7 @@ const PersonalInfoSection = ({ profile, onSave }) => {
         <div className="space-y-2">
           <label
             htmlFor="gender"
-            className="block text-xs font-bold tracking-wide text-[var(--nc-text-secondary)]"
+            className="block text-xs font-bold tracking-wide text-(--nc-text-secondary)"
           >
             Gender
           </label>
@@ -100,7 +100,7 @@ const PersonalInfoSection = ({ profile, onSave }) => {
             value={formData.gender || ""}
             onChange={handleChange}
             disabled={!isEditing}
-            className="w-full rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-primary)] px-4 py-3 text-sm text-[var(--nc-text-primary)] outline-none focus:border-[var(--nc-primary)] disabled:opacity-65"
+            className="w-full rounded-xl border border-(--nc-border) bg-(--nc-bg-primary) px-4 py-3 text-sm text-(--nc-text-primary) outline-none focus:border-(--nc-primary) disabled:opacity-65"
           >
             <option value="">Prefer not to say</option>
             <option value="male">Male</option>
@@ -121,14 +121,14 @@ const PersonalInfoSection = ({ profile, onSave }) => {
         </div>
       </div>
       {isEditing && (
-        <div className="mt-6 flex justify-end gap-2 border-t border-[var(--nc-border)] pt-5">
+        <div className="mt-6 flex justify-end gap-2 border-t border-(--nc-border) pt-5">
           <button
             type="button"
             onClick={() => {
               setFormData(profile);
               setIsEditing(false);
             }}
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--nc-border)] px-4 py-2.5 text-xs font-bold text-[var(--nc-text-secondary)]"
+            className="inline-flex items-center gap-2 rounded-xl border border-(--nc-border) px-4 py-2.5 text-xs font-bold text-(--nc-text-secondary)"
           >
             <X size={15} /> Cancel
           </button>
@@ -136,13 +136,13 @@ const PersonalInfoSection = ({ profile, onSave }) => {
             type="button"
             onClick={handleSave}
             disabled={!formData.username?.trim()}
-            className="inline-flex items-center gap-2 rounded-xl bg-[var(--nc-primary)] px-4 py-2.5 text-xs font-extrabold text-[#071521] transition hover:brightness-110 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-(--nc-primary) px-4 py-2.5 text-xs font-extrabold text-[#071521] transition hover:brightness-110 disabled:opacity-50"
           >
             <Save size={15} /> Save changes
           </button>
         </div>
       )}
-      <p className="mt-4 text-[10px] leading-5 text-[var(--nc-text-muted)]">
+      <p className="mt-4 text-[10px] leading-5 text-(--nc-text-muted)">
         Email and verification status are managed by your account server and
         can’t be changed here.
       </p>

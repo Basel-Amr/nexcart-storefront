@@ -34,13 +34,13 @@ const AddressForm = ({
       </div>
 
       {/* Default address */}
-      <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[var(--nc-text-secondary)]">
+      <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-(--nc-text-secondary)">
         <input
           type="checkbox"
           name="defaultAddress"
           checked={Boolean(values.defaultAddress)}
           onChange={onChange}
-          className="h-4 w-4 accent-[var(--nc-primary)]"
+          className="h-4 w-4 accent-(--nc-primary)"
         />
         Set as my default delivery address
       </label>
@@ -49,7 +49,7 @@ const AddressForm = ({
       <div className="flex items-start gap-2 rounded-lg border border-amber-400/15 bg-amber-400/5 p-3">
         <HardDrive size={15} className="mt-0.5 shrink-0 text-amber-400" />
 
-        <p className="text-[10px] leading-5 text-[var(--nc-text-secondary)]">
+        <p className="text-[10px] leading-5 text-(--nc-text-secondary)">
           {isNew
             ? "This address will be saved in this browser's LocalStorage."
             : "Your changes will be saved in this browser's LocalStorage. They will not update the server."}
@@ -62,7 +62,7 @@ const AddressForm = ({
           type="button"
           onClick={onCancel}
           disabled={isSaving}
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--nc-border)] px-4 py-2.5 text-xs font-bold text-[var(--nc-text-secondary)] transition hover:bg-[var(--nc-bg-card)] disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg border border-(--nc-border) px-4 py-2.5 text-xs font-bold text-(--nc-text-secondary) transition hover:bg-(--nc-bg-card) disabled:opacity-50"
         >
           <X size={14} />
           Cancel
@@ -71,7 +71,7 @@ const AddressForm = ({
         <button
           type="submit"
           disabled={isSaving}
-          className="inline-flex items-center gap-2 rounded-lg bg-[var(--nc-primary)] px-4 py-2.5 text-xs font-extrabold text-[#071521] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-lg bg-(--nc-primary) px-4 py-2.5 text-xs font-extrabold text-[#071521] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSaving ? (
             <>

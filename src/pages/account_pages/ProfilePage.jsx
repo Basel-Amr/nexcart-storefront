@@ -224,33 +224,33 @@ const ProfilePage = () => {
   ];
 
   return (
-    <main className="min-h-screen bg-[var(--nc-bg-primary)] px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-(--nc-bg-primary) px-4 pb-16 pt-8 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-7xl space-y-7">
         {/* Page heading */}
-        <header className="flex flex-col justify-between gap-4 border-b border-[var(--nc-border)] pb-6 sm:flex-row sm:items-end">
+        <header className="flex flex-col justify-between gap-4 border-b border-(--nc-border) pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="mb-2 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.24em] text-[var(--nc-primary)]">
+            <p className="mb-2 flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.24em] text-(--nc-primary)">
               <Sparkles size={14} />
               Your NexCart space
             </p>
 
-            <h1 className="text-3xl font-black tracking-tight text-[var(--nc-text-primary)] sm:text-4xl">
+            <h1 className="text-3xl font-black tracking-tight text-(--nc-text-primary) sm:text-4xl">
               My Account
             </h1>
 
-            <p className="mt-2 max-w-xl text-sm leading-6 text-[var(--nc-text-secondary)]">
+            <p className="mt-2 max-w-xl text-sm leading-6 text-(--nc-text-secondary)">
               Everything about your shopping life, together in one place.
             </p>
           </div>
 
-          <p className="text-xs font-medium text-[var(--nc-text-muted)]">
+          <p className="text-xs font-medium text-(--nc-text-muted)">
             {formatMemberSince(profile.createdAt)}
           </p>
         </header>
 
         {/* Profile overview */}
-        <section className="relative overflow-hidden rounded-3xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-5 shadow-xl shadow-black/10 sm:p-7">
-          <div className="pointer-events-none absolute -right-16 -top-28 h-72 w-72 rounded-full bg-[var(--nc-primary-soft)] blur-3xl" />
+        <section className="relative overflow-hidden rounded-3xl border border-(--nc-border) bg-(--nc-bg-card) p-5 shadow-xl shadow-black/10 sm:p-7">
+          <div className="pointer-events-none absolute -right-16 -top-28 h-72 w-72 rounded-full bg-(--nc-primary-soft) blur-3xl" />
 
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
             {/* Avatar is display-only until an image upload API is available. */}
@@ -262,7 +262,7 @@ const ProfilePage = () => {
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-2xl font-extrabold text-[var(--nc-text-primary)]">
+                <h2 className="text-2xl font-extrabold text-(--nc-text-primary)">
                   {profile.username || "Welcome to NexCart"}
                 </h2>
 
@@ -279,16 +279,16 @@ const ProfilePage = () => {
                 )}
               </div>
 
-              <p className="mt-1 text-sm text-[var(--nc-text-secondary)]">
+              <p className="mt-1 text-sm text-(--nc-text-secondary)">
                 {profile.email}
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-lg bg-[var(--nc-primary-soft)] px-3 py-1.5 text-xs font-bold capitalize text-[var(--nc-primary)]">
+                <span className="rounded-lg bg-(--nc-primary-soft) px-3 py-1.5 text-xs font-bold capitalize text-(--nc-primary)">
                   {profile.role}
                 </span>
 
-                <span className="rounded-lg border border-[var(--nc-border)] px-3 py-1.5 text-xs text-[var(--nc-text-muted)]">
+                <span className="rounded-lg border border-(--nc-border) px-3 py-1.5 text-xs text-(--nc-text-muted)">
                   {profile.addresses.length} saved addresses
                 </span>
               </div>
@@ -296,7 +296,7 @@ const ProfilePage = () => {
 
             <Link
               to="/shop"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--nc-primary)] px-5 py-3 text-sm font-extrabold text-[#071521] transition hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-(--nc-primary) px-5 py-3 text-sm font-extrabold text-[#071521] transition hover:brightness-110"
             >
               Explore Shop
               <ArrowUpRight size={17} />
@@ -340,19 +340,19 @@ const ProfilePage = () => {
 
           <div className="min-w-0 space-y-6">
             {/* Shopping shortcuts */}
-            <section className="rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-5 sm:p-6">
+            <section className="rounded-2xl border border-(--nc-border) bg-(--nc-bg-card) p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[.2em] text-[var(--nc-primary)]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[.2em] text-(--nc-primary)">
                     Your shortcuts
                   </p>
 
-                  <h2 className="mt-1 text-lg font-extrabold text-[var(--nc-text-primary)]">
+                  <h2 className="mt-1 text-lg font-extrabold text-(--nc-text-primary)">
                     Jump back in
                   </h2>
                 </div>
 
-                <ArrowRight size={18} className="text-[var(--nc-text-muted)]" />
+                <ArrowRight size={18} className="text-(--nc-text-muted)" />
               </div>
 
               <div className="grid gap-3 sm:grid-cols-3">
@@ -360,19 +360,19 @@ const ProfilePage = () => {
                   <Link
                     key={to}
                     to={to}
-                    className="group rounded-xl border border-[var(--nc-border)] bg-[var(--nc-bg-primary)] p-4 transition hover:-translate-y-0.5 hover:border-[var(--nc-primary)]"
+                    className="group rounded-xl border border-(--nc-border) bg-(--nc-bg-primary) p-4 transition hover:-translate-y-0.5 hover:border-(--nc-primary)"
                   >
-                    <Icon size={19} className="text-[var(--nc-primary)]" />
+                    <Icon size={19} className="text-(--nc-primary)" />
 
-                    <p className="mt-3 text-sm font-bold text-[var(--nc-text-primary)]">
+                    <p className="mt-3 text-sm font-bold text-(--nc-text-primary)">
                       {label}
                     </p>
 
-                    <p className="mt-1 text-xs text-[var(--nc-text-muted)]">
+                    <p className="mt-1 text-xs text-(--nc-text-muted)">
                       {description}
                     </p>
 
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[var(--nc-primary)]">
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-(--nc-primary)">
                       Open
                       <ArrowUpRight size={13} />
                     </span>
@@ -382,38 +382,38 @@ const ProfilePage = () => {
             </section>
 
             {/* Recent orders preview */}
-            <section className="rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-5 sm:p-6">
+            <section className="rounded-2xl border border-(--nc-border) bg-(--nc-bg-card) p-5 sm:p-6">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[.2em] text-[var(--nc-primary)]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[.2em] text-(--nc-primary)">
                     Purchase timeline
                   </p>
 
-                  <h2 className="mt-1 text-lg font-extrabold text-[var(--nc-text-primary)]">
+                  <h2 className="mt-1 text-lg font-extrabold text-(--nc-text-primary)">
                     Recent orders
                   </h2>
                 </div>
 
                 <Link
                   to="/orders"
-                  className="text-xs font-bold text-[var(--nc-primary)] hover:underline"
+                  className="text-xs font-bold text-(--nc-primary) hover:underline"
                 >
                   View all orders
                 </Link>
               </div>
 
-              <div className="divide-y divide-[var(--nc-border)]">
+              <div className="divide-y divide-(--nc-border)">
                 {demoOrders.map((order) => (
                   <div
                     key={order.id}
                     className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                   >
                     <div>
-                      <p className="text-sm font-bold text-[var(--nc-text-primary)]">
+                      <p className="text-sm font-bold text-(--nc-text-primary)">
                         {order.id}
                       </p>
 
-                      <p className="mt-1 text-xs text-[var(--nc-text-muted)]">
+                      <p className="mt-1 text-xs text-(--nc-text-muted)">
                         {order.date}
                       </p>
                     </div>
@@ -423,7 +423,7 @@ const ProfilePage = () => {
                         {order.status}
                       </span>
 
-                      <span className="min-w-20 text-right text-sm font-extrabold text-[var(--nc-text-primary)]">
+                      <span className="min-w-20 text-right text-sm font-extrabold text-(--nc-text-primary)">
                         {money(order.total)}
                       </span>
                     </div>
@@ -463,7 +463,7 @@ const StatCard = ({ icon: Icon, label, value, note, tone }) => {
   };
 
   return (
-    <div className="rounded-2xl border border-[var(--nc-border)] bg-[var(--nc-bg-card)] p-4 sm:p-5">
+    <div className="rounded-2xl border border-(--nc-border) bg-(--nc-bg-card) p-4 sm:p-5">
       <div className="flex items-center justify-between">
         <span
           className={`flex h-10 w-10 items-center justify-center rounded-xl ${tones[tone]}`}
@@ -471,20 +471,20 @@ const StatCard = ({ icon: Icon, label, value, note, tone }) => {
           <Icon size={19} />
         </span>
 
-        <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--nc-text-muted)]">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-(--nc-text-muted)">
           Overview
         </span>
       </div>
 
-      <p className="mt-4 text-xs font-semibold text-[var(--nc-text-muted)]">
+      <p className="mt-4 text-xs font-semibold text-(--nc-text-muted)">
         {label}
       </p>
 
-      <p className="mt-1 text-2xl font-black text-[var(--nc-text-primary)]">
+      <p className="mt-1 text-2xl font-black text-(--nc-text-primary)">
         {value}
       </p>
 
-      <p className="mt-1 text-[10px] text-[var(--nc-text-muted)]">{note}</p>
+      <p className="mt-1 text-[10px] text-(--nc-text-muted)">{note}</p>
     </div>
   );
 };
