@@ -23,6 +23,7 @@ export const getProducts = async (params = {}) => {
       maxPrice: params.maxPrice,
       search: params.search,
       sort: params.sort,
+      featured: params.featured,
     }),
   });
 
