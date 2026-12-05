@@ -181,6 +181,19 @@ export const MESSAGES = {
     PLACE_FAILED: "We couldn't place your order.",
     CANCEL_SUCCESS: "Your order has been cancelled.",
     CANCEL_FAILED: "Unable to cancel your order.",
+    LOAD_FAILED: "Unable to load your orders. Please try again.",
+    DETAILS_LOAD_FAILED: "Unable to load order details. Please try again.",
+    NOT_FOUND: "This order could not be found.",
+    ALREADY_CANCELLED: "This order has already been cancelled.",
+    CANCELLATION_NOT_ALLOWED: "This order cannot be cancelled at this stage.",
+    CANCELLATION_FORBIDDEN:
+      "You are not allowed to cancel this order. Please contact support.",
+    CANCELLATION_PENDING:
+      "Your cancellation request is being processed. Please wait for confirmation.",
+    CANCELLATION_SUCCESS:
+      "Your cancellation request has been submitted successfully.",
+    CANCELLATION_FAILED:
+      "We couldn't process your cancellation request. Please try again.",
   },
 
   // Validation
