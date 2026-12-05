@@ -23,6 +23,7 @@ import WishlistPage from "../pages/account_pages/WishlistPage";
 import OrdersPage from "../pages/account_pages/OrdersPage";
 import ProfilePage from "../pages/account_pages/ProfilePage";
 import CheckOutPage from "../pages/account_pages/CheckOutPage";
+import OrderDetailsPage from "../pages/account_pages/OrderDetailsPage";
 
 // Information Pages
 import ContactPage from "../pages/info_pages/ContactPage";
@@ -54,6 +55,7 @@ const AppRoutes = () => {
           <Route path={ROUTES.ACCOUNT.CART} element={<CartPage />} />
           <Route path={ROUTES.ACCOUNT.WISHLIST} element={<WishlistPage />} />
           <Route path={ROUTES.ACCOUNT.ORDERS} element={<OrdersPage />} />
+          <Route path={ROUTES.ORDER_DETAILS} element={<OrderDetailsPage />} />
           <Route path={ROUTES.ACCOUNT.PROFILE} element={<ProfilePage />} />
           <Route path={ROUTES.ACCOUNT.CHECKOUT} element={<CheckOutPage />} />
         </Route>
