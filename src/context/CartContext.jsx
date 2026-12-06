@@ -172,11 +172,15 @@ export const CartProvider = ({ children }) => {
   );
 
   const removeFromCart = useCallback(
-    async (productId) => {
+    async (productId, { silent = false } = {}) => {
       try {
         const response = await removeCartItem(productId);
         await syncFromResponse(response);
-        toast.success(MESSAGES.CART.REMOVE_SUCCESS);
+
+        if (!silent) {
+          toast.success(MESSAGES.CART.REMOVE_SUCCESS);
+        }
+
         return true;
       } catch (requestError) {
         toast.error(errorMessage(requestError, MESSAGES.CART.REMOVE_FAILED));
@@ -185,7 +189,6 @@ export const CartProvider = ({ children }) => {
     },
     [syncFromResponse],
   );
-
   const applyCoupon = useCallback(
     async (code) => {
       try {
