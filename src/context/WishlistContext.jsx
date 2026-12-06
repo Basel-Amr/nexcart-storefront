@@ -203,7 +203,7 @@ export const WishlistProvider = ({ children }) => {
   ]);
 
   const addToWishlist = useCallback(
-    async (productOrId) => {
+    async (productOrId, { silent = false } = {}) => {
       if (!isAuthenticated) {
         toast.info(MESSAGES.AUTH.LOGIN_REQUIRED);
         return false;
@@ -245,7 +245,9 @@ export const WishlistProvider = ({ children }) => {
       try {
         await addToWishlistRequest(productId);
 
-        toast.success(MESSAGES.WISHLIST.ADD_SUCCESS);
+        if (!silent) {
+          toast.success(MESSAGES.WISHLIST.ADD_SUCCESS);
+        }
         return true;
       } catch (requestError) {
         if (requestVersionAtStart === requestVersion.current) {
