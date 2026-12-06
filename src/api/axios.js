@@ -30,5 +30,17 @@ api.interceptors.request.use((config) => {
     delete config.headers.Authorization;
   }
 
+  if (import.meta.env.DEV) {
+    const requestPaymentMethod =
+      config.data && typeof config.data === "object"
+        ? config.data.paymentMethod
+        : undefined;
+    console.debug("[Axios] Request payment method:", {
+      method: config.method?.toUpperCase(),
+      url: config.url,
+      paymentMethod: requestPaymentMethod,
+    });
+  }
+
   return config;
 });

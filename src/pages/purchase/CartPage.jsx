@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   LoaderCircle,
@@ -12,14 +12,16 @@ import {
 } from "lucide-react";
 
 import { useCart } from "../../context/CartContext";
-import CheckoutProgress from "../../components/checkout/CheckoutProgress";
+import { useWishlist } from "../../context/WishlistContext";
+
 import CartItem from "../../components/cart/CartItem";
 import CartSummary from "../../components/cart/CartSummary";
 import CartEmptyState from "../../components/cart/CartEmptyState";
 import RecentlyViewed from "../../components/cart/RecentlyViewed";
-import { useWishlist } from "../../context/WishlistContext";
 
 const CartPage = () => {
+  const navigate = useNavigate();
+
   const {
     items,
     itemCount,
@@ -41,10 +43,13 @@ const CartPage = () => {
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
   const [isRemovingCoupon, setIsRemovingCoupon] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+
   const { addToWishlist, isWishlisted } = useWishlist();
 
   const isEmpty = items.length === 0;
 
+  // Clear cart
   const handleClearCart = async () => {
     if (!items.length || isClearing) return;
 
@@ -63,6 +68,7 @@ const CartPage = () => {
     }
   };
 
+  // Apply coupon
   const handleApplyCoupon = async (code) => {
     setIsApplyingCoupon(true);
 
@@ -73,6 +79,7 @@ const CartPage = () => {
     }
   };
 
+  // Remove coupon
   const handleRemoveCoupon = async () => {
     if (isRemovingCoupon) return;
 
@@ -85,6 +92,7 @@ const CartPage = () => {
     }
   };
 
+  // Refresh cart
   const handleRefresh = async () => {
     setIsRefreshing(true);
 
@@ -97,6 +105,7 @@ const CartPage = () => {
     }
   };
 
+  // Save for later
   const handleSaveForLater = async (item) => {
     const productId = item.product?._id ?? item.product;
 
@@ -104,13 +113,11 @@ const CartPage = () => {
 
     const alreadySaved = isWishlisted(productId);
 
-    // Preserve the original populated product whenever available.
     const originalProduct =
       typeof item.product === "object" && item.product !== null
         ? item.product
         : {};
 
-    // WishlistCard expects images, not the cart's singular image property.
     const fallbackImage = item.image;
 
     const fallbackImages = Array.isArray(fallbackImage)
@@ -136,7 +143,6 @@ const CartPage = () => {
       stock: originalProduct.stock ?? item.stock,
     };
 
-    // Add to wishlist before removing from cart.
     const added = await addToWishlist(wishlistProduct, {
       silent: true,
     });
@@ -156,6 +162,33 @@ const CartPage = () => {
     );
 
     return true;
+  };
+
+  // Verify cart before navigating to checkout.
+  const handleCheckout = async () => {
+    if (isCheckingOut || isEmpty) return false;
+
+    setIsCheckingOut(true);
+
+    try {
+      await refreshCart();
+
+      // Use the latest cart state on the next render.
+      // The checkout page will also perform its own validation.
+      navigate("/checkout");
+
+      return true;
+    } catch (checkoutError) {
+      console.error("Checkout verification failed:", checkoutError);
+
+      toast.error(
+        "We couldn't verify your cart. Please refresh and try again.",
+      );
+
+      return false;
+    } finally {
+      setIsCheckingOut(false);
+    }
   };
 
   // Initial loading state
@@ -257,9 +290,8 @@ const CartPage = () => {
         </div>
       </div>
 
-      {/* Shared purchase progress */}
+      {/* Purchase progress */}
       <div className="mb-8">
-        <CheckoutProgress currentStep="cart" />
       </div>
 
       {isEmpty ? (
@@ -407,9 +439,14 @@ const CartPage = () => {
                 onApplyCoupon={handleApplyCoupon}
                 onRemoveCoupon={handleRemoveCoupon}
                 onClearCart={handleClearCart}
+                onCheckout={handleCheckout}
                 isClearing={isClearing}
                 isApplyingCoupon={isApplyingCoupon}
                 isRemovingCoupon={isRemovingCoupon}
+                isCheckingOut={isCheckingOut}
+                checkoutDisabled={
+                  isEmpty || isLoading || isRefreshing || Boolean(error)
+                }
               />
             </div>
           </div>
