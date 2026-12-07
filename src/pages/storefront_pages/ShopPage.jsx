@@ -35,9 +35,12 @@ const getCategoryDetails = (category) => {
 const ShopPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedCategory = searchParams.get("category")?.trim() || "";
+  const urlSearch = searchParams.get("search")?.trim() || "";
 
-  const [searchInput, setSearchInput] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  // Initialize from the URL so searches submitted from the navbar
+  // are reflected immediately in the shop search field and API query.
+  const [searchInput, setSearchInput] = useState(urlSearch);
+  const [debouncedSearch, setDebouncedSearch] = useState(urlSearch);
   const [sort, setSort] = useState("");
   const [minPriceInput, setMinPriceInput] = useState("");
   const [maxPriceInput, setMaxPriceInput] = useState("");
@@ -46,6 +49,15 @@ const ShopPage = () => {
   const [page, setPage] = useState(1);
   const [availableCategories, setAvailableCategories] = useState([]);
 
+  // Keep the shop search synchronized when the navbar navigates to
+  // /shop?search=... or when the URL search parameter changes.
+  useEffect(() => {
+    setSearchInput(urlSearch);
+    setDebouncedSearch(urlSearch);
+    setPage(1);
+  }, [urlSearch]);
+
+  // Debounce searches typed directly into the shop search field.
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
       setDebouncedSearch(searchInput.trim());
@@ -127,6 +139,18 @@ const ShopPage = () => {
     setPage(1);
   };
 
+  const clearSearch = () => {
+    setSearchInput("");
+    setDebouncedSearch("");
+    setPage(1);
+
+    // Remove the navbar search query as well, so refreshing the page
+    // does not restore a search that the user has already cleared.
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete("search");
+    setSearchParams(nextParams, { replace: true });
+  };
+
   const clearAllFilters = () => {
     setSearchInput("");
     setDebouncedSearch("");
@@ -139,6 +163,7 @@ const ShopPage = () => {
 
     const nextParams = new URLSearchParams(searchParams);
     nextParams.delete("category");
+    nextParams.delete("search");
     setSearchParams(nextParams);
   };
 
@@ -193,11 +218,7 @@ const ShopPage = () => {
             {searchInput && (
               <button
                 type="button"
-                onClick={() => {
-                  setSearchInput("");
-                  setDebouncedSearch("");
-                  setPage(1);
-                }}
+                onClick={clearSearch}
                 aria-label="Clear search"
                 className="rounded-lg p-1 text-[var(--nc-text-muted)] transition hover:text-[var(--nc-primary)]"
               >

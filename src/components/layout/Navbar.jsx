@@ -8,47 +8,80 @@ import MobileMenu from "./MobileMenu";
 import navigationLinks from "../../data/navigationLinks";
 import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
-// import navigationLinks from "../../data/navigationLinks";
 
 const Navbar = () => {
   const [searchValue, setSearchValue] = useState("");
   const navigate = useNavigate();
+
   const { itemCount: cartCount } = useCart();
   const { wishlistCount } = useWishlist();
 
   const handleSearch = (query) => {
     const trimmedQuery = query?.trim();
-    if (trimmedQuery)
-      navigate(`/shop?search=${encodeURIComponent(trimmedQuery)}`);
+
+    if (!trimmedQuery) return;
+
+    navigate(`/shop?search=${encodeURIComponent(trimmedQuery)}`);
   };
 
   const getNavLinkClass = ({ isActive }) => `
-    group relative flex shrink-0 flex-col items-center justify-center gap-1.5
-    min-w-[76px] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold
-    transition-all duration-300 ease-out
-    ${isActive ? "bg-cyan-400/[0.08] text-cyan-400" : "text-slate-400 hover:bg-white/[0.05] hover:text-white"}
-    after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2
-    after:h-[2px] after:rounded-full after:bg-cyan-400 after:transition-all after:duration-300
-    ${isActive ? "after:w-8 after:shadow-[0_0_10px_rgba(34,211,238,0.7)]" : "after:w-0 hover:after:w-6"}
-    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60
+    group relative flex shrink-0 items-center justify-center gap-2
+    rounded-xl px-3 py-2.5 text-xs font-semibold
+    transition-all duration-200 xl:px-4 xl:text-sm
+    ${
+      isActive
+        ? "bg-[var(--nc-primary)]/10 text-[var(--nc-primary)]"
+        : "text-[var(--nc-text-secondary)] hover:bg-[var(--nc-bg-card)] hover:text-[var(--nc-text-primary)]"
+    }
+    focus-visible:outline-none focus-visible:ring-2
+    focus-visible:ring-[var(--nc-primary)]/50
   `;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-(--nc-border) bg-(--nc-bg-secondary) shadow-(--nc-shadow)">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:grid md:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4 md:py-4 lg:px-6">
-        <Logo />
-        <div className="hidden min-w-0 md:block">
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--nc-border)] bg-[var(--nc-bg-secondary)] shadow-[var(--nc-shadow)]">
+      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center gap-4 px-4 py-3 lg:gap-5 lg:px-6">
+        {/* Logo */}
+        <div className="shrink-0">
+          <Logo />
+        </div>
+
+        {/* Desktop Navigation */}
+        <nav
+          aria-label="Main navigation"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex xl:gap-2"
+        >
+          {navigationLinks.map((link) => (
+            <NavLink
+              key={link.id}
+              to={link.path}
+              end={link.end}
+              className={getNavLinkClass}
+            >
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:bg-[var(--nc-primary)]/10">
+                <i
+                  className={`fa-solid ${link.icon} text-[15px]`}
+                  aria-hidden="true"
+                />
+              </span>
+
+              <span className="whitespace-nowrap">{link.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Desktop Search + Actions */}
+        <div className="hidden shrink-0 items-center justify-end gap-3 lg:flex">
           <SearchBar
             value={searchValue}
             onChange={setSearchValue}
             onSubmit={handleSearch}
-            className="mx-auto max-w-xl"
           />
-        </div>
-        <div className="hidden md:block">
+
           <NavbarActions cartCount={cartCount} wishlistCount={wishlistCount} />
         </div>
-        <div className="md:hidden">
+
+        {/* Mobile Navigation */}
+        <div className="ml-auto lg:hidden">
           <MobileMenu
             searchValue={searchValue}
             onSearchChange={setSearchValue}
@@ -58,32 +91,6 @@ const Navbar = () => {
           />
         </div>
       </div>
-
-      <nav
-        aria-label="Main navigation"
-        className="hidden w-full border-t border-white/10 md:block"
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 py-2 sm:gap-4 lg:gap-6">
-          {navigationLinks.map((link) => (
-            <NavLink
-              key={link.id}
-              to={link.path}
-              end={link.end}
-              className={getNavLinkClass}
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/6 bg-white/4 text-slate-400 shadow-inner transition-colors duration-150 group-hover:border-cyan-400/30 group-hover:bg-cyan-400/10 group-hover:text-cyan-300 group-aria-[current=page]:border-cyan-400/30 group-aria-[current=page]:bg-cyan-400/10 group-aria-[current=page]:text-cyan-400">
-                <i
-                  className={`fa-solid ${link.icon} text-[15px] transition-transform duration-200 group-hover:scale-110 group-hover:rotate-[-8deg] group-aria-[current=page]:scale-110`}
-                  aria-hidden="true"
-                />
-              </span>
-              <span className="whitespace-nowrap tracking-wide group-hover:tracking-wider group-aria-[current=page]:font-bold">
-                {link.label}
-              </span>
-            </NavLink>
-          ))}
-        </div>
-      </nav>
     </header>
   );
 };
